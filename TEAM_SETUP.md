@@ -56,10 +56,14 @@ CORS_ALLOW_ALL_ORIGINS=True
 - **Git Bash / macOS / Linux:** `cp frontend/.env.example frontend/.env`
 - **PowerShell:** `Copy-Item frontend\.env.example frontend\.env`
 
-Then open `frontend/.env` and replace the placeholder with the Clerk key from your team lead:
+Then create your own free Clerk Publishable Key:
+1. Go to [dashboard.clerk.com](https://dashboard.clerk.com) and create a free account + new application (enable **Email** & **Password** sign-in).
+2. Under **API Keys**, copy your **Publishable Key** (`pk_test_...`).
+3. *(Optional)* To skip OTP during login while keeping OTP for sign-up & password reset, turn **OFF** *Client Trust* / *Email verification code* under **Multi-factor** in Clerk Dashboard.
+4. Open `frontend/.env` and paste your key:
 ```env
 VITE_API_URL=http://localhost:8000/api
-VITE_CLERK_PUBLISHABLE_KEY=<ask-team-lead-for-clerk-key>
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_your_own_clerk_publishable_key
 ```
 
 ---
