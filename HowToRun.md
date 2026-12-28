@@ -30,7 +30,7 @@ pnpm -v
 
 ## 2. Environment Files (If Setting Up Fresh)
 
-If `.env` files are not already present in your folders, create them as shown below:
+Copy the `.env.example` templates to `.env` in both folders (`backend/.env.example` → `backend/.env`, `frontend/.env.example` → `frontend/.env`):
 
 ### Backend (`backend/.env`)
 ```env
@@ -38,8 +38,6 @@ DEBUG=True
 DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
 CORS_ALLOW_ALL_ORIGINS=True
 ```
-
-
 
 ### Frontend (`frontend/.env`)
 ```env

@@ -39,10 +39,13 @@ cd Crop-Prediction-System
 
 ## Step 3: Create Environment Files (`.env`)
 
-Because `.env` files are private and not pushed to GitHub, create these two files:
+Copy the provided `.env.example` files to `.env`:
 
 ### 1. `backend/.env`
-Create a file named `.env` inside the `backend/` folder:
+- **Git Bash / macOS / Linux:** `cp backend/.env.example backend/.env`
+- **PowerShell:** `Copy-Item backend\.env.example backend\.env`
+
+It contains:
 ```env
 DEBUG=True
 DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
@@ -50,7 +53,10 @@ CORS_ALLOW_ALL_ORIGINS=True
 ```
 
 ### 2. `frontend/.env`
-Create a file named `.env` inside the `frontend/` folder:
+- **Git Bash / macOS / Linux:** `cp frontend/.env.example frontend/.env`
+- **PowerShell:** `Copy-Item frontend\.env.example frontend\.env`
+
+Then open `frontend/.env` and replace the placeholder with the Clerk key from your team lead:
 ```env
 VITE_API_URL=http://localhost:8000/api
 VITE_CLERK_PUBLISHABLE_KEY=<ask-team-lead-for-clerk-key>
