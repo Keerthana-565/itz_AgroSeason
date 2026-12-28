@@ -9,7 +9,9 @@ import { ResultsPage } from "./pages/ResultsPage";
 import { VerifyPage } from "./pages/VerifyPage";
 import { getTheme } from "./utils/helpers";
 import { useNavigate } from "react-router-dom";
+import { AuthRequiredModal } from "./components/ui/AuthRequiredModal";
 import TrainingPage from "./pages/TrainingPage";
+import ProfilePage from "./pages/ProfilePage";
 import AboutPage from "./pages/AboutPage";
 // import SettingsPage from "./pages/SettingsPage";
 
@@ -35,9 +37,16 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     );
   }
   
-  // Allow access if signed in OR just verified
+  // Show login/register popup if not signed in
   if (!isSignedIn && !justVerified) {
-    return <Navigate to="/login" replace />;
+    return (
+      <div className="min-h-screen bg-[#FAF8F4] dark:bg-[#0B0B0D]">
+        <AuthRequiredModal
+          isOpen={true}
+          onClose={() => navigate("/", { replace: true })}
+        />
+      </div>
+    );
   }
   
   return <>{children}</>;
@@ -53,10 +62,39 @@ const AppRoutes = () => {
       <Route path="/verify" element={<VerifyPage />} />
       {/* <Route path="/about" element={<AboutPage />} /> */}
       
-      {/* Main application routes (unprotected for development/guest use) */}
-      <Route path="/prediction" element={<PredictionPage />} />
-      <Route path="/results" element={<ResultsPage />} />
-      <Route path="/training" element={<TrainingPage />} />
+      {/* Protected application routes */}
+      <Route
+        path="/prediction"
+        element={
+          <ProtectedRoute>
+            <PredictionPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/results"
+        element={
+          <ProtectedRoute>
+            <ResultsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/training"
+        element={
+          <ProtectedRoute>
+            <TrainingPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        }
+      />
       {/* <Route path="/dashboard" element={<DashboardPage />} /> */}
       {/* <Route path="/settings" element={<SettingsPage />} /> */}
       

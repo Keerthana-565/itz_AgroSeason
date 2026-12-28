@@ -950,5 +950,107 @@
     ],
     "row_count": 1105,
     "created_at": "2026-12-28T12:28:08.038768"
+  },
+  "97bca5ad5a05497eb706a85cad0b0fdd": {
+    "id": "97bca5ad5a05497eb706a85cad0b0fdd",
+    "name": "south_india_seasonal_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_152346_south_india_seasonal_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1600,
+    "created_at": "2026-12-28T15:23:46.863628"
+  },
+  "24aff38606e948a6b8e0e95d10e76d66": {
+    "id": "24aff38606e948a6b8e0e95d10e76d66",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_152403_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T15:24:03.419029"
+  },
+  "2c57aab0e3b24baf8d7cd7f50b950b0b": {
+    "id": "2c57aab0e3b24baf8d7cd7f50b950b0b",
+    "name": "large_xgboost_22_crops_12k.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_153215_large_xgboost_22_crops_12k.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 12000,
+    "created_at": "2026-12-28T15:32:15.845999"
+  },
+  "9c0d980115a846a28323246683925e72": {
+    "id": "9c0d980115a846a28323246683925e72",
+    "name": "arid_millets_pulses_benchmark.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_153640_arid_millets_pulses_benchmark.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 900,
+    "created_at": "2026-12-28T15:36:40.803965"
+  },
+  "d8cdd15ff7504adcb41f15c176162655": {
+    "id": "d8cdd15ff7504adcb41f15c176162655",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_162357_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T16:23:57.981590"
+  },
+  "67fa35e27eaf4f348cd94db77a3a55d0": {
+    "id": "67fa35e27eaf4f348cd94db77a3a55d0",
+    "name": "kaggle_india_22_crops_realistic.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_163750_kaggle_india_22_crops_realistic.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2350,
+    "created_at": "2026-12-28T16:37:50.223504"
   }
 }

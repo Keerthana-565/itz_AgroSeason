@@ -22,6 +22,7 @@ export const ROUTES = {
   TRAINING: "/training",
   PREDICTION: "/prediction",
   RESULTS: "/results",
+  PROFILE: "/profile",
   SETTINGS: "/settings",
   ABOUT: "/about"
 };

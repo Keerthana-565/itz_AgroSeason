@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useUser } from "@clerk/clerk-react";
 import { Card } from "../ui/Card";
 import { Button } from "../ui/Button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -462,6 +463,7 @@ const LoadingSpinner = () => (
 export const Results = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useUser();
   const [isLoading, setIsLoading] = useState(true);
 
   const [recommendedCrop, setRecommendedCrop] = useState<CropMatch>({
@@ -677,6 +679,40 @@ export const Results = () => {
       }
 
       setAlternativeCrops(normalizedAlts);
+
+      // Save to signed-in user's prediction history
+      if (user?.id) {
+        try {
+          const histKey = `agroseason_history_${user.id}`;
+          const existing = JSON.parse(localStorage.getItem(histKey) || "[]");
+          const summary = `N:${soilParams[0].value} P:${soilParams[1].value} K:${soilParams[2].value} pH:${soilParams[3].value} • ${envParams[0].value}°C`;
+          if (!existing[0] || existing[0].crop !== topCrop.crop || existing[0].summary !== summary) {
+            const entry = {
+              id: `${Date.now()}`,
+              date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+              crop: topCrop.crop,
+              match: topMatch,
+              summary,
+              inputs: {
+                nitrogen: soilParams[0].value,
+                phosphorus: soilParams[1].value,
+                potassium: soilParams[2].value,
+                ph: soilParams[3].value,
+                temperature: envParams[0].value,
+                rainfall: envParams[1].value,
+                humidity: envParams[2].value,
+              },
+              top3: [
+                { name: topCrop.crop, match: topMatch },
+                ...normalizedAlts.map((a: any) => ({ name: a.name, match: a.match })),
+              ],
+            };
+            localStorage.setItem(histKey, JSON.stringify([entry, ...existing].slice(0, 10)));
+          }
+        } catch {
+          // ignore storage errors
+        }
+      }
 
       // Set growing conditions with regenerated icons and clean degree symbol
       setGrowthConditions(

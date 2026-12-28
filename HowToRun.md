@@ -32,7 +32,7 @@ pnpm -v
 
 If `.env` files are not already present in your folders, create them as shown below:
 
-### Backend (`django_backend/.env`)
+### Backend (`backend/.env`)
 ```env
 DEBUG=True
 DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
@@ -54,11 +54,15 @@ VITE_CLERK_PUBLISHABLE_KEY=your-clerk-publishable-key
 Open your first terminal inside the `Crop-Prediction-System` folder and run:
 
 ```bash
-cd django_backend
+cd backend
 ```
 
 ### Create & Activate Virtual Environment
 
+- **Windows (Git Bash):**
+  ```bash
+  source backend-env/Scripts/activate
+  ```
 - **Windows (Command Prompt):**
   ```cmd
   python -m venv backend-env
@@ -72,8 +76,7 @@ cd django_backend
 - **macOS / Linux:**
   ```bash
   python3 -m venv backend-env
-  source backend-env/bin/activate or source backend-env/Scripts/activate
-  
+  source backend-env/bin/activate
   ```
 
 ### Install Packages, Migrate & Start Server
@@ -112,9 +115,20 @@ pnpm dev
   ```
 - **Check Django project health:**
   ```bash
-  cd django_backend
+  cd backend
   python manage.py check
   ```
+
+---
+
+## 6. Realistic Datasets for Model Training
+
+Ready-to-upload CSV datasets (compatible with **Training Lab**) are located in `Crop-Prediction-System/realistic_datasets/`:
+- `kaggle_india_22_crops_realistic.csv` (2,350 rows, 22 crops)
+- `large_xgboost_22_crops_12k.csv` (12,000 rows, 22 crops — ideal for XGBoost)
+- `south_india_seasonal_crops.csv` (1,600 rows, 14 crops)
+- `horticulture_vegetables_spices.csv` (1,105 rows, 12 crops)
+- `arid_millets_pulses_benchmark.csv` (900 rows, 10 crops)
 
 ---
 

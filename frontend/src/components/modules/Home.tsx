@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, CloudSun, Cpu, Database, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "@clerk/clerk-react";
 import { Button } from "../ui/Button";
+import { AuthRequiredModal } from "../ui/AuthRequiredModal";
 import { ROUTES } from "../../utils/constants";
 
 const CROP_MARQUEE = [
@@ -20,64 +22,6 @@ const CROP_MARQUEE = [
   "Turmeric",
   "Ginger",
   "Chickpea",
-];
-
-const CAPABILITIES = [
-  {
-    num: "01",
-    tag: "Climatic Telemetry",
-    title: "Seasonal & Climatic Assessment",
-    description:
-      "Evaluates temperature, relative humidity, and seasonal rainfall alongside real-time OpenWeatherMap geolocation data.",
-    icon: CloudSun,
-    previewTitle: "Live Climate Telemetry",
-    previewItems: [
-      { label: "Temperature", value: "21.4°C", pct: 54 },
-      { label: "Humidity", value: "82%", pct: 82 },
-      { label: "Rainfall", value: "202 mm", pct: 76 },
-    ],
-  },
-  {
-    num: "02",
-    tag: "Soil Health",
-    title: "Soil Nutrient Check",
-    description:
-      "Compare your Nitrogen (N), Phosphorus (P), Potassium (K), and Soil pH levels against each crop's ideal growing range.",
-    icon: Database,
-    previewTitle: "NPK & Soil pH Spectrum",
-    previewItems: [
-      { label: "Nitrogen (N)", value: "90 kg/ha", pct: 70 },
-      { label: "Phosphorus (P)", value: "42 kg/ha", pct: 48 },
-      { label: "Potassium (K)", value: "43 kg/ha", pct: 45 },
-    ],
-  },
-  {
-    num: "03",
-    tag: "ML Models",
-    title: "Dual-Model Prediction Engine",
-    description:
-      "Uses balanced soil and weather data with Random Forest and XGBoost classifiers for reliable, season-aware recommendations.",
-    icon: Cpu,
-    previewTitle: "Classifier Benchmark",
-    previewItems: [
-      { label: "Random Forest", value: "99.32%", pct: 99 },
-      { label: "XGBoost", value: "99.09%", pct: 99 },
-    ],
-  },
-  {
-    num: "04",
-    tag: "Custom Training",
-    title: "Custom Dataset Training & Reports",
-    description:
-      "Upload your own regional CSV dataset to train models, inspect key factors, and download printable HTML reports.",
-    icon: FileText,
-    previewTitle: "Training & Advisory Output",
-    previewItems: [
-      { label: "Precision", value: "99.37%", pct: 99 },
-      { label: "F1-Score", value: "99.32%", pct: 99 },
-      { label: "HTML Export", value: "Ready", pct: 100 },
-    ],
-  },
 ];
 
 const SEASONAL_PROFILES = [
@@ -141,7 +85,7 @@ const WORKFLOW_CHAPTERS = [
   {
     step: "01",
     path: "agroseason.ai/prediction",
-    label: "Step 1 • Inputs",
+    label: "• Inputs",
     title: "Enter Soil & Weather Details",
     description:
       "Enter Nitrogen, Phosphorus, Potassium, and Soil pH alongside temperature, humidity, and rainfall—or pull your local weather automatically.",
@@ -151,30 +95,8 @@ const WORKFLOW_CHAPTERS = [
   },
   {
     step: "02",
-    path: "agroseason.ai/pipeline/preprocess",
-    label: "Step 2 • Data Prep",
-    title: "Validate & Prepare Data",
-    description:
-      "Your dataset is checked, scaled, and balanced automatically so every crop variety—common or rare—is evaluated fairly.",
-    lightImage: "/howItWorks/data_light.png",
-    darkImage: "/howItWorks/data_dark.png",
-    alt: "Agricultural data preprocessing pipeline",
-  },
-  {
-    step: "03",
-    path: "agroseason.ai/training",
-    label: "Step 3 • Model Training",
-    title: "Train Models",
-    description:
-      "Train Random Forest or XGBoost on regional CSV datasets and compare accuracy, precision, recall, and key factors side by side.",
-    lightImage: "/howItWorks/Training_light.png",
-    darkImage: "/howItWorks/training_dark.png",
-    alt: "Random Forest and XGBoost model selection",
-  },
-  {
-    step: "04",
     path: "agroseason.ai/results",
-    label: "Step 4 • Results",
+    label: "• Results",
     title: "View Crop Advisory Report",
     description:
       "Review your top 3 crop matches, soil check scorecard, growing timeline, and download a formatted HTML report.",
@@ -185,12 +107,19 @@ const WORKFLOW_CHAPTERS = [
 ];
 
 export const Home = () => {
+  const { isSignedIn } = useAuth();
   const [activeSeason, setActiveSeason] = useState(0);
-  const [activeCap, setActiveCap] = useState(0);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const season = SEASONAL_PROFILES[activeSeason];
-  const currentCap = CAPABILITIES[activeCap];
   const ringCircumference = 2 * Math.PI * 52;
   const ringOffset = ringCircumference * (1 - season.match / 100);
+
+  const guardProtectedClick = (e: React.MouseEvent) => {
+    if (!isSignedIn) {
+      e.preventDefault();
+      setShowAuthModal(true);
+    }
+  };
 
   return (
     <div className="flex flex-col min-h-screen overflow-x-clip">
@@ -231,7 +160,7 @@ export const Home = () => {
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
-                <Link to={ROUTES.PREDICTION}>
+                <Link to={ROUTES.PREDICTION} onClick={guardProtectedClick}>
                   <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                     <Button size="lg" className="rounded-full px-8 gap-2">
                       Start Prediction
@@ -239,7 +168,7 @@ export const Home = () => {
                     </Button>
                   </motion.div>
                 </Link>
-                <Link to={ROUTES.TRAINING}>
+                <Link to={ROUTES.TRAINING} onClick={guardProtectedClick}>
                   <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                     <Button variant="outline" size="lg" className="rounded-full px-7">
                       Open Training Lab
@@ -326,127 +255,6 @@ export const Home = () => {
         </motion.div>
       </div>
 
-      {/* 2. Interactive Capabilities — Split List + Dynamic Visual Card */}
-      <section className="py-24 lg:py-32 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: Dynamic Preview Card */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-            <div className="space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-400">
-                Core Capabilities
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight">
-                Built for Practical Farming Decisions
-              </h2>
-            </div>
-
-            <div className="rounded-3xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-white/10 p-6 shadow-md">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentCap.num}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22 }}
-                  className="space-y-5"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-xl bg-amber-100/80 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 flex items-center justify-center">
-                        <currentCap.icon className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                          {currentCap.tag}
-                        </div>
-                        <div className="font-display text-base font-bold text-zinc-900 dark:text-white">
-                          {currentCap.previewTitle}
-                        </div>
-                      </div>
-                    </div>
-                    <span className="font-mono-metric text-xs text-zinc-500 dark:text-zinc-400">
-                      {currentCap.num}
-                    </span>
-                  </div>
-
-                  <div className="space-y-3 pt-1">
-                    {currentCap.previewItems.map((item, i) => (
-                      <div key={item.label} className="space-y-1.5">
-                        <div className="flex justify-between text-xs">
-                          <span className="text-zinc-500 dark:text-zinc-400">
-                            {item.label}
-                          </span>
-                          <span className="font-mono-metric font-semibold text-zinc-900 dark:text-white">
-                            {item.value}
-                          </span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            animate={{ width: `${item.pct}%` }}
-                            transition={{ duration: 0.45, delay: i * 0.05 }}
-                            className="h-full rounded-full bg-amber-700 dark:bg-amber-400"
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Right: Interactive List */}
-          <div className="lg:col-span-7 divide-y divide-zinc-200 dark:divide-white/10 border-t border-b border-zinc-200 dark:border-white/10">
-            {CAPABILITIES.map((item, idx) => {
-              const isActive = activeCap === idx;
-              return (
-                <div
-                  key={item.num}
-                  onMouseEnter={() => setActiveCap(idx)}
-                  onClick={() => setActiveCap(idx)}
-                  className="relative py-8 pl-6 pr-2 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8 cursor-pointer transition-colors"
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="capability-accent"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute left-0 top-6 bottom-6 w-[3px] rounded-full bg-amber-700 dark:bg-amber-400"
-                    />
-                  )}
-                  <span
-                    className={`font-mono-metric text-sm font-semibold shrink-0 transition-colors ${isActive
-                      ? "text-amber-700 dark:text-amber-400"
-                      : "text-zinc-400 dark:text-zinc-600"
-                      }`}
-                  >
-                    {item.num}
-                  </span>
-                  <div className="space-y-2 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-display text-xl font-bold text-zinc-900 dark:text-white">
-                        {item.title}
-                      </h3>
-                      <span
-                        className={`text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border transition-colors ${isActive
-                          ? "border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300"
-                          : "border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400"
-                          }`}
-                      >
-                        {item.tag}
-                      </span>
-                    </div>
-                    <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* 3. High-Contrast Seasonal & Climatic Spotlight with SVG Ring */}
       <section className="py-24 lg:py-32 px-4 sm:px-6 bg-zinc-900 dark:bg-[#F5F2EB] text-white dark:text-zinc-900 border-y border-zinc-800 dark:border-zinc-200 transition-colors">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -472,6 +280,7 @@ export const Home = () => {
             <div className="pt-2">
               <Link
                 to={ROUTES.PREDICTION}
+                onClick={guardProtectedClick}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300 dark:text-amber-700 dark:hover:text-amber-800 transition-colors"
               >
                 Test {season.label} conditions in Prediction Studio
@@ -677,10 +486,10 @@ export const Home = () => {
                     <div className="font-mono-metric text-5xl font-extrabold text-zinc-200 dark:text-zinc-800 select-none leading-none">
                       {chapter.step}
                     </div>
-                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-amber-700 dark:text-amber-400">
+                    <div className="text-xs font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
                       {chapter.label}
                     </div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-amber-700 dark:text-amber-400">
                       {chapter.title}
                     </h3>
                     <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -714,7 +523,7 @@ export const Home = () => {
             dataset to train a custom model.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Link to={ROUTES.PREDICTION}>
+            <Link to={ROUTES.PREDICTION} onClick={guardProtectedClick}>
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Button size="lg" className="rounded-full px-8 gap-2">
                   Open Prediction Studio
@@ -722,7 +531,7 @@ export const Home = () => {
                 </Button>
               </motion.div>
             </Link>
-            <Link to={ROUTES.TRAINING}>
+            <Link to={ROUTES.TRAINING} onClick={guardProtectedClick}>
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Button
                   variant="outline"
@@ -746,6 +555,11 @@ export const Home = () => {
           <div>Seasonal &amp; Climatic Analysis Using Machine Learning</div>
         </div>
       </footer>
+
+      <AuthRequiredModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+      />
     </div>
   );
 };

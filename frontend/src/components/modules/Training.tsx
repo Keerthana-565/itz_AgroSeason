@@ -14,6 +14,7 @@ import { endpoints } from "../../services/api";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { useUser } from "@clerk/clerk-react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -178,6 +179,7 @@ export const Training = () => {
   const [showAllRows, setShowAllRows] = useState(false);
   const rowsPerPage = 100;
   const navigate = useNavigate();
+  const { user } = useUser();
 
   useEffect(() => {
     setCurrentPage(1);
@@ -243,17 +245,53 @@ export const Training = () => {
     };
   }, [previewData]);
 
-  // Add detailed console logging
+  // Save completed training runs to signed-in user's history
   useEffect(() => {
-    if (typedResult) {
-      console.log('Raw Training Result:', JSON.stringify(typedResult, null, 2));
-      console.log('Metrics Structure:', {
-        hasMetrics: !!typedResult.metrics,
-        metricsKeys: typedResult.metrics ? Object.keys(typedResult.metrics) : [],
-        fullMetrics: typedResult.metrics
-      });
+    if (typedResult?.metrics?.metrics?.accuracy != null && user?.id) {
+      try {
+        const histKey = `agroseason_training_history_${user.id}`;
+        const existing = JSON.parse(localStorage.getItem(histKey) || "[]");
+        const dataset = selectedFile?.name || "Custom Dataset";
+        const algorithm =
+          typedResult.algorithm === "xgboost" || selectedAlgorithm === "xgboost"
+            ? "XGBoost"
+            : "Random Forest";
+        const m = typedResult.metrics.metrics;
+        const accuracy = Number((Number(m.accuracy) * 100).toFixed(2));
+        const precision = Number((Number(m.precision) || 0).toFixed(2));
+        const recall = Number((Number(m.recall) || 0).toFixed(2));
+        const f1Score = Number((Number(m.f1_score) || 0).toFixed(2));
+        const featureImportance = getFeatureImportance(typedResult)
+          .slice()
+          .sort((a, b) => b.importance - a.importance)
+          .map((f) => ({
+            feature: f.feature,
+            importance: Number((f.importance * 100).toFixed(1)),
+          }));
+        if (
+          !existing[0] ||
+          existing[0].dataset !== dataset ||
+          existing[0].algorithm !== algorithm ||
+          existing[0].accuracy !== accuracy
+        ) {
+          const entry = {
+            id: `${Date.now()}`,
+            date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+            dataset,
+            algorithm,
+            accuracy,
+            precision,
+            recall,
+            f1Score,
+            featureImportance,
+          };
+          localStorage.setItem(histKey, JSON.stringify([entry, ...existing].slice(0, 10)));
+        }
+      } catch {
+        // ignore storage errors
+      }
     }
-  }, [typedResult]);
+  }, [typedResult, user?.id, selectedFile?.name, selectedAlgorithm]);
 
   // Update metric access
   const getMetricValue = (result: TrainingResult | null, key: 'accuracy' | 'precision' | 'recall' | 'f1_score'): string | number | null => {
@@ -452,7 +490,7 @@ export const Training = () => {
             Training Lab
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            Train &amp; Compare{" "}
+            Train {" "}
             <span className="text-amber-700 dark:text-amber-400 italic font-bold">
               Custom Models
             </span>
@@ -473,8 +511,8 @@ export const Training = () => {
             <div key={step.num} className="flex items-center gap-2">
               <div
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors ${step.done
-                    ? "bg-amber-700 text-white dark:bg-amber-500 dark:text-zinc-950"
-                    : "text-zinc-500 dark:text-zinc-400"
+                  ? "bg-amber-700 text-white dark:bg-amber-500 dark:text-zinc-950"
+                  : "text-zinc-500 dark:text-zinc-400"
                   }`}
               >
                 <span className="font-mono-metric text-[11px]">{step.num}</span>
@@ -514,8 +552,8 @@ export const Training = () => {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
                 className={`border-2 border-dashed rounded-2xl p-7 text-center cursor-pointer transition-all duration-300 ${selectedFile
-                    ? "border-amber-500/60 bg-amber-50/40 dark:bg-amber-500/5"
-                    : "border-zinc-300 dark:border-white/15 hover:border-amber-500/60 dark:hover:border-amber-400/50 bg-zinc-50/50 dark:bg-[#18181D]/60"
+                  ? "border-amber-500/60 bg-amber-50/40 dark:bg-amber-500/5"
+                  : "border-zinc-300 dark:border-white/15 hover:border-amber-500/60 dark:hover:border-amber-400/50 bg-zinc-50/50 dark:bg-[#18181D]/60"
                   }`}
                 onClick={handleBrowseClick}
                 onDrop={handleDrop}
@@ -659,11 +697,10 @@ export const Training = () => {
                   <div className="flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                     <span>Dataset Profile</span>
                     <span
-                      className={`font-mono-metric text-[10.5px] px-2 py-0.5 rounded-full ${
-                        datasetProfile.isBalanced
-                          ? "bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300"
-                          : "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
-                      }`}
+                      className={`font-mono-metric text-[10.5px] px-2 py-0.5 rounded-full ${datasetProfile.isBalanced
+                        ? "bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300"
+                        : "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
+                        }`}
                     >
                       {datasetProfile.isBalanced ? "Balanced" : "Varied Split"}
                     </span>
@@ -753,8 +790,8 @@ export const Training = () => {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.99 }}
                   className={`p-5 border rounded-2xl cursor-pointer transition-all duration-200 ${selectedAlgorithm === "randomForest"
-                      ? "border-amber-600 dark:border-amber-400 bg-amber-50/50 dark:bg-amber-500/10 shadow-md"
-                      : "border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-[#18181D]/60 hover:border-amber-500/40"
+                    ? "border-amber-600 dark:border-amber-400 bg-amber-50/50 dark:bg-amber-500/10 shadow-md"
+                    : "border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-[#18181D]/60 hover:border-amber-500/40"
                     }`}
                   onClick={() => handleAlgorithmSelect("randomForest")}
                 >
@@ -762,8 +799,8 @@ export const Training = () => {
                     <div className="flex items-center gap-3">
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center ${selectedAlgorithm === "randomForest"
-                            ? "bg-amber-700 dark:bg-amber-500 text-white dark:text-zinc-950"
-                            : "bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                          ? "bg-amber-700 dark:bg-amber-500 text-white dark:text-zinc-950"
+                          : "bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
                           }`}
                       >
                         <svg
@@ -857,8 +894,8 @@ export const Training = () => {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.99 }}
                   className={`p-5 border rounded-2xl cursor-pointer transition-all duration-200 ${selectedAlgorithm === "xgboost"
-                      ? "border-amber-600 dark:border-amber-400 bg-amber-50/50 dark:bg-amber-500/10 shadow-md"
-                      : "border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-[#18181D]/60 hover:border-amber-500/40"
+                    ? "border-amber-600 dark:border-amber-400 bg-amber-50/50 dark:bg-amber-500/10 shadow-md"
+                    : "border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-[#18181D]/60 hover:border-amber-500/40"
                     }`}
                   onClick={() => handleAlgorithmSelect("xgboost")}
                 >
@@ -866,8 +903,8 @@ export const Training = () => {
                     <div className="flex items-center gap-3">
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center ${selectedAlgorithm === "xgboost"
-                            ? "bg-amber-700 dark:bg-amber-500 text-white dark:text-zinc-950"
-                            : "bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                          ? "bg-amber-700 dark:bg-amber-500 text-white dark:text-zinc-950"
+                          : "bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
                           }`}
                       >
                         <svg
@@ -1130,12 +1167,12 @@ export const Training = () => {
                               idx === 0
                                 ? "#D97706"
                                 : idx === 1
-                                ? "#F59E0B"
-                                : idx === 2
-                                ? "#0284C7"
-                                : idx === 3
-                                ? "#38BDF8"
-                                : "#71717A"
+                                  ? "#F59E0B"
+                                  : idx === 2
+                                    ? "#0284C7"
+                                    : idx === 3
+                                      ? "#38BDF8"
+                                      : "#71717A"
                             }
                           />
                         ))}
