@@ -1,0 +1,954 @@
+{
+  "6f809777b4bc4fb1b94b21a12bcbb8a1": {
+    "id": "6f809777b4bc4fb1b94b21a12bcbb8a1",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261202_224710_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-02T22:47:10.563279"
+  },
+  "af8eef16d71e400682da4bce2ba31f17": {
+    "id": "af8eef16d71e400682da4bce2ba31f17",
+    "name": "crop_recommendation_vegetables_spices_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261202_224938_crop_recommendation_vegetables_spices_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-02T22:49:38.214030"
+  },
+  "b6aaddd398524861b6c97c3d4ab93ab5": {
+    "id": "b6aaddd398524861b6c97c3d4ab93ab5",
+    "name": "crop_recommendation_vegetables_spices_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261202_225130_crop_recommendation_vegetables_spices_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-02T22:51:30.168467"
+  },
+  "c99a91003e694721bbe03b566b850cc9": {
+    "id": "c99a91003e694721bbe03b566b850cc9",
+    "name": "crop_recommendation_small_demo.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261202_225148_crop_recommendation_small_demo.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 440,
+    "created_at": "2026-12-02T22:51:48.908730"
+  },
+  "b0b20d5ed64947ddbf6be984136fb4b8": {
+    "id": "b0b20d5ed64947ddbf6be984136fb4b8",
+    "name": "crop_recommendation_small_demo.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261203_112442_crop_recommendation_small_demo.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 440,
+    "created_at": "2026-12-03T11:24:42.584003"
+  },
+  "3add453829f14980bbc073834667e952": {
+    "id": "3add453829f14980bbc073834667e952",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261203_112657_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-03T11:26:57.161011"
+  },
+  "c65bddfcb70e43d199bee4851c2614d5": {
+    "id": "c65bddfcb70e43d199bee4851c2614d5",
+    "name": "crop_recommendation_millets_cereals_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261204_102953_crop_recommendation_millets_cereals_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-04T10:29:53.587189"
+  },
+  "e8f8f188885443ae8aa90bc492235b3e": {
+    "id": "e8f8f188885443ae8aa90bc492235b3e",
+    "name": "crop_recommendation_vegetables_spices_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261204_103026_crop_recommendation_vegetables_spices_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-04T10:30:26.567532"
+  },
+  "8d85b04c60034d7c9d6087a4f3a93505": {
+    "id": "8d85b04c60034d7c9d6087a4f3a93505",
+    "name": "crop_recommendation_vegetables_spices_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261204_103204_crop_recommendation_vegetables_spices_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-04T10:32:04.532652"
+  },
+  "670fb05862b24646a58396917351f703": {
+    "id": "670fb05862b24646a58396917351f703",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261206_192841_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-06T19:28:41.109676"
+  },
+  "2558168078824a6b86f50f74e1eaefde": {
+    "id": "2558168078824a6b86f50f74e1eaefde",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261206_193842_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-06T19:38:42.048834"
+  },
+  "c1dc5603b3444483b83184d3d9a2983c": {
+    "id": "c1dc5603b3444483b83184d3d9a2983c",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261206_194053_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-06T19:40:53.883565"
+  },
+  "0752891af149405c93a9f572bd8f90e1": {
+    "id": "0752891af149405c93a9f572bd8f90e1",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261206_194308_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-06T19:43:08.176467"
+  },
+  "4dd4b0d325b64c518fae1943a2f78309": {
+    "id": "4dd4b0d325b64c518fae1943a2f78309",
+    "name": "crop_recommendation_small_demo.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261210_215843_crop_recommendation_small_demo.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 440,
+    "created_at": "2026-12-10T21:58:43.140915"
+  },
+  "5a727be3224a4040a28b3dfa215f828c": {
+    "id": "5a727be3224a4040a28b3dfa215f828c",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261210_220353_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-10T22:03:53.694211"
+  },
+  "415980003a2340beaaebb5d1ceaf40e3": {
+    "id": "415980003a2340beaaebb5d1ceaf40e3",
+    "name": "Crop_recommendation_dataset_large_3.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261217_104411_Crop_recommendation_dataset_large_3.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 4395,
+    "created_at": "2026-12-17T10:44:11.218810"
+  },
+  "97155174b2c94d65a45766607a3882d7": {
+    "id": "97155174b2c94d65a45766607a3882d7",
+    "name": "Crop_recommendation_dataset_large_1.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_184905_Crop_recommendation_dataset_large_1.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1650,
+    "created_at": "2026-12-27T18:49:05.445779"
+  },
+  "ae0a0ae4e87a4fd0b9bcc1f65b33c558": {
+    "id": "ae0a0ae4e87a4fd0b9bcc1f65b33c558",
+    "name": "Crop_recommendation_same_1.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_184952_Crop_recommendation_same_1.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2200,
+    "created_at": "2026-12-27T18:49:52.360234"
+  },
+  "b53421ccfda7422dbbfdd275b88050bd": {
+    "id": "b53421ccfda7422dbbfdd275b88050bd",
+    "name": "crop_recommendation_22_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_185108_crop_recommendation_22_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2200,
+    "created_at": "2026-12-27T18:51:08.429642"
+  },
+  "2d507941b14c48c1987c817eb1c6298f": {
+    "id": "2d507941b14c48c1987c817eb1c6298f",
+    "name": "crop_recommendation_22_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_185121_crop_recommendation_22_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2200,
+    "created_at": "2026-12-27T18:51:21.322281"
+  },
+  "ff89269c344540a3a3682d69b1319004": {
+    "id": "ff89269c344540a3a3682d69b1319004",
+    "name": "crop_recommendation_small_demo.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_185142_crop_recommendation_small_demo.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 440,
+    "created_at": "2026-12-27T18:51:42.302520"
+  },
+  "3199a659eb7e4524bae0430225876d80": {
+    "id": "3199a659eb7e4524bae0430225876d80",
+    "name": "crop_recommendation_vegetables_spices_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_191158_crop_recommendation_vegetables_spices_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-27T19:11:58.861634"
+  },
+  "f6a6e6a457eb4af9a0822ff892aa7500": {
+    "id": "f6a6e6a457eb4af9a0822ff892aa7500",
+    "name": "crop_recommendation_vegetables_spices_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_192131_crop_recommendation_vegetables_spices_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-27T19:21:31.255983"
+  },
+  "130b38c255ee4f16949c44ff4c750e1e": {
+    "id": "130b38c255ee4f16949c44ff4c750e1e",
+    "name": "crop_recommendation_small_demo.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_192200_crop_recommendation_small_demo.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 440,
+    "created_at": "2026-12-27T19:22:00.433303"
+  },
+  "cbf978c25d644196a926b27974d15ce9": {
+    "id": "cbf978c25d644196a926b27974d15ce9",
+    "name": "crop_recommendation_small_demo.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_193118_crop_recommendation_small_demo.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 440,
+    "created_at": "2026-12-27T19:31:18.860711"
+  },
+  "c8c8671a012b432680464be780024905": {
+    "id": "c8c8671a012b432680464be780024905",
+    "name": "crop_recommendation_millets_cereals_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_193626_crop_recommendation_millets_cereals_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-27T19:36:26.959181"
+  },
+  "b333945be1a941ba9c34f50ef5aa1a82": {
+    "id": "b333945be1a941ba9c34f50ef5aa1a82",
+    "name": "crop_recommendation_millets_cereals_10_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_194005_crop_recommendation_millets_cereals_10_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1000,
+    "created_at": "2026-12-27T19:40:05.553519"
+  },
+  "448f96b598ab46b4a187b55763204cf7": {
+    "id": "448f96b598ab46b4a187b55763204cf7",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_194152_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-27T19:41:52.406258"
+  },
+  "d50b9c24654d435bba48aa77099705de": {
+    "id": "d50b9c24654d435bba48aa77099705de",
+    "name": "Crop_recommendation_dataset_large_3.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_194202_Crop_recommendation_dataset_large_3.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 4395,
+    "created_at": "2026-12-27T19:42:02.534814"
+  },
+  "8934a18ebf0744a2a73db0b3fda62929": {
+    "id": "8934a18ebf0744a2a73db0b3fda62929",
+    "name": "Crop_recommendation_dataset_large_2.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_194923_Crop_recommendation_dataset_large_2.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2415,
+    "created_at": "2026-12-27T19:49:23.820233"
+  },
+  "98060776acab49fc92ead4aaadda3bda": {
+    "id": "98060776acab49fc92ead4aaadda3bda",
+    "name": "Crop_recommendation_dataset_large_3.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_195409_Crop_recommendation_dataset_large_3.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 4395,
+    "created_at": "2026-12-27T19:54:09.544521"
+  },
+  "6456742861c747deb015f573d7bd7bf9": {
+    "id": "6456742861c747deb015f573d7bd7bf9",
+    "name": "Crop_recommendation_dataset_large_3.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_195946_Crop_recommendation_dataset_large_3.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 4395,
+    "created_at": "2026-12-27T19:59:46.343469"
+  },
+  "a3cbe90d1f464e52a0559cdfe38392f3": {
+    "id": "a3cbe90d1f464e52a0559cdfe38392f3",
+    "name": "Crop_recommendation_same_1.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_200210_Crop_recommendation_same_1.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2200,
+    "created_at": "2026-12-27T20:02:10.953368"
+  },
+  "07fc813d01e5417f86cabf3094511029": {
+    "id": "07fc813d01e5417f86cabf3094511029",
+    "name": "Crop_recommendation_dataset_large_3.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\django_backend\\data\\sample_datasets\\20261227_200558_Crop_recommendation_dataset_large_3.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 4395,
+    "created_at": "2026-12-27T20:05:58.780371"
+  },
+  "2765e8b63ffc4a3480d60f652c45ee14": {
+    "id": "2765e8b63ffc4a3480d60f652c45ee14",
+    "name": "Crop_recommendation_dataset_large_3.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_214337_Crop_recommendation_dataset_large_3.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 4395,
+    "created_at": "2026-12-27T21:43:37.978320"
+  },
+  "fd074f4cfb1145fea15c7c32cf056a7e": {
+    "id": "fd074f4cfb1145fea15c7c32cf056a7e",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_214647_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-27T21:46:47.781987"
+  },
+  "13e4422f73874d89bb3e0f6adb33f23e": {
+    "id": "13e4422f73874d89bb3e0f6adb33f23e",
+    "name": "crop_recommendation_expanded_27_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_214753_crop_recommendation_expanded_27_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2700,
+    "created_at": "2026-12-27T21:47:53.679913"
+  },
+  "bd61b40bfacb491ea319a17bb0b28200": {
+    "id": "bd61b40bfacb491ea319a17bb0b28200",
+    "name": "Crop_recommendation_dataset_large_1.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_222506_Crop_recommendation_dataset_large_1.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1650,
+    "created_at": "2026-12-27T22:25:06.189101"
+  },
+  "9c7c17bc06364d61be3aa115cd6b1178": {
+    "id": "9c7c17bc06364d61be3aa115cd6b1178",
+    "name": "kaggle_india_22_crops_realistic.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_232111_kaggle_india_22_crops_realistic.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "ph",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2350,
+    "created_at": "2026-12-27T23:21:11.665636"
+  },
+  "681b682ffea74afd8cc8f91558239742": {
+    "id": "681b682ffea74afd8cc8f91558239742",
+    "name": "kaggle_india_22_crops_realistic.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_232231_kaggle_india_22_crops_realistic.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "ph",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2350,
+    "created_at": "2026-12-27T23:22:31.571865"
+  },
+  "19a4c7b3abd646acb3dfb4c645e80108": {
+    "id": "19a4c7b3abd646acb3dfb4c645e80108",
+    "name": "south_india_seasonal_crops.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_232456_south_india_seasonal_crops.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1600,
+    "created_at": "2026-12-27T23:24:56.657223"
+  },
+  "9fcfdca0c1974e1dae7afabd4271f041": {
+    "id": "9fcfdca0c1974e1dae7afabd4271f041",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_233550_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-27T23:35:50.873137"
+  },
+  "0a70a9034cd14b83a38a30c2bbfa0e3b": {
+    "id": "0a70a9034cd14b83a38a30c2bbfa0e3b",
+    "name": "kaggle_india_22_crops_realistic.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261227_233600_kaggle_india_22_crops_realistic.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 2350,
+    "created_at": "2026-12-27T23:36:00.304753"
+  },
+  "25b2caac8fa74897b883b93da8721439": {
+    "id": "25b2caac8fa74897b883b93da8721439",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_084823_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T08:48:23.648241"
+  },
+  "aac65c8ddc024f098a7d7d5b28234f19": {
+    "id": "aac65c8ddc024f098a7d7d5b28234f19",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_110522_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T11:05:22.078734"
+  },
+  "cd38febbe1f74828935949d0275e04e8": {
+    "id": "cd38febbe1f74828935949d0275e04e8",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_110649_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T11:06:49.996203"
+  },
+  "a67bcc3949834538892f36e559271d4e": {
+    "id": "a67bcc3949834538892f36e559271d4e",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_110717_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T11:07:17.026330"
+  },
+  "7232f2df22d442cfacd36986735f79a8": {
+    "id": "7232f2df22d442cfacd36986735f79a8",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_111625_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T11:16:25.617742"
+  },
+  "999d2579110d489d8faa255bd6e7c38b": {
+    "id": "999d2579110d489d8faa255bd6e7c38b",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_113308_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T11:33:08.808882"
+  },
+  "b2341635ab2e4628aa68cd2c7271522d": {
+    "id": "b2341635ab2e4628aa68cd2c7271522d",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_113404_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T11:34:04.865483"
+  },
+  "ad81e94bdac0456bb3834b6f076a2134": {
+    "id": "ad81e94bdac0456bb3834b6f076a2134",
+    "name": "large_xgboost_22_crops_12k.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_114835_large_xgboost_22_crops_12k.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 12000,
+    "created_at": "2026-12-28T11:48:35.530323"
+  },
+  "6ecd19df47924e7f8a0cc9993cac82b7": {
+    "id": "6ecd19df47924e7f8a0cc9993cac82b7",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_114953_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T11:49:53.244144"
+  },
+  "d4ef80ee359e40a7af3f88285ac31427": {
+    "id": "d4ef80ee359e40a7af3f88285ac31427",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_120514_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T12:05:14.545525"
+  },
+  "b67009b8631149eb902bb03e08ef215b": {
+    "id": "b67009b8631149eb902bb03e08ef215b",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_120645_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T12:06:45.627180"
+  },
+  "0e5637f066364ad1a32ea60554a30fa3": {
+    "id": "0e5637f066364ad1a32ea60554a30fa3",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_122645_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T12:26:45.473825"
+  },
+  "056fac196d504193b17af2b58a9be5b9": {
+    "id": "056fac196d504193b17af2b58a9be5b9",
+    "name": "horticulture_vegetables_spices.csv",
+    "file_path": "C:\\Users\\puram\\Desktop\\crop_recommendation_mani\\Crop-Prediction-System\\backend\\data\\sample_datasets\\20261228_122808_horticulture_vegetables_spices.csv",
+    "columns": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "pH",
+      "rainfall",
+      "crop"
+    ],
+    "row_count": 1105,
+    "created_at": "2026-12-28T12:28:08.038768"
+  }
+}

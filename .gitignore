@@ -1,0 +1,73 @@
+# =========================
+# Python & Django
+# =========================
+__pycache__/
+*.py[cod]
+*.so
+*.log
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+*.pyc
+
+media/
+staticfiles/
+static/
+
+# Ignore all migration files except __init__.py
+migrations/
+!*/migrations/__init__.py
+
+# =========================
+# Virtual Environments
+# =========================
+backend-env/
+venv/
+.venv/
+env/
+ENV/
+
+# =========================
+# Environment Variables
+# =========================
+.env*
+*.env
+
+# =========================
+# Frontend / Node.js
+# =========================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-store/
+frontend/build/
+frontend/dist/
+frontend/.next/
+frontend/out/
+
+# =========================
+# IDEs & OS
+# =========================
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# =========================
+# Jupyter Notebooks
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Others to ignore
+# =========================
+*.bak
+*.tmp
+*.log
+
+# =========================
+# DO NOT ignore datasets/
+# DO NOT ignore package.json
+# =========================
+!datasets/
+!package.json
